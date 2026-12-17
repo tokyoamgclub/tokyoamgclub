@@ -292,6 +292,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ee4249;outline-offset:5
 <h2>クラブのイベント</h2>
 <div class="activity-list">
 <div>
+<strong>2027.04</strong>
+<span>Nagoya Spring Drive 2027</span>
+<a aria-label="Nagoya Spring Drive 2027 event link" href="https://www.mercedes-amg.com/en/members/gatherings/494" target="_blank" rel="noopener noreferrer">イベントを見る</a>
+</div>
+<div>
 <strong>2027.01</strong>
 <span>Fuji Track Experience</span>
 <a aria-label="Fuji Track Experience event link" href="https://www.mercedes-amg.com/en/members/gatherings/465" target="_blank" rel="noopener noreferrer">イベントを見る</a>
@@ -300,11 +305,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ee4249;outline-offset:5
 <strong>2027.01</strong>
 <span>New Year Daikoku Takeover</span>
 <a aria-label="New Year Daikoku Takeover event link" href="https://www.mercedes-amg.com/en/members/gatherings/257" target="_blank" rel="noopener noreferrer">イベントを見る</a>
-</div>
-<div>
-<strong>2026.12</strong>
-<span>Tokyo Hub Bonenkai 2026</span>
-<a aria-label="Tokyo Hub Bonenkai 2026 event link" href="https://www.mercedes-amg.com/en/members/gatherings/420" target="_blank">イベントを見る</a>
 </div>
 </div>
 <aside id="competitions" class="competition-teaser" aria-labelledby="competition-teaser-title">
@@ -373,5 +373,100 @@ a:focus-visible,summary:focus-visible{outline:2px solid #ee4249;outline-offset:5
 <p>※本サイトは東京ハブ運営メンバーによる日本語ガイドページです。公式情報およびイベント申込はAMG Private Lounge公式サイトをご確認ください。</p>
 <p>最終更新：2026年12月</p>
 </footer>
+<!-- BEGIN TEMPORARY: Tokyo Hub 2026 Wrapped -->
+<style>
+  #wrapped-2026-prompt {
+    position: fixed;
+    z-index: 20;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 32px);
+    background: #181818;
+    border: 1px solid #444;
+    border-left: 3px solid #ee4249;
+  }
+  #wrapped-2026-prompt[hidden] { display: none; }
+  #wrapped-2026-prompt a, #wrapped-2026-prompt button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 12px;
+    color: #f4f4f4;
+    font: inherit;
+    font-size: 13px;
+  }
+  #wrapped-2026-prompt button, #wrapped-2026-dialog button {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  #wrapped-2026-dialog {
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 14px 16px 16px;
+    background: #181818;
+    color: #f4f4f4;
+    border: 1px solid #555;
+  }
+  #wrapped-2026-dialog::backdrop { background: rgb(0 0 0 / 74%); }
+  #wrapped-2026-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #wrapped-2026-dialog h2 { font-size: 18px; margin: 0; }
+  #wrapped-2026-dialog button { min-width: 44px; min-height: 44px; font-size: 22px; }
+  #wrapped-2026-dialog iframe { display: block; width: 100%; height: min(590px, 64dvh); border: 0; }
+  #wrapped-2026-dialog a { color: inherit; display: inline-block; margin-top: 10px; }
+</style>
+<aside id="wrapped-2026-prompt" aria-label="2026年の振り返り" hidden>
+  <a href="https://www.instagram.com/reel/DgeXyqQBrbJ/" target="_blank" rel="noopener noreferrer">▶ 2026 Wrappedをチェック</a>
+  <button type="button" aria-label="お知らせを閉じる">×</button>
+</aside>
+<dialog id="wrapped-2026-dialog" aria-labelledby="wrapped-2026-title">
+  <header>
+    <h2 id="wrapped-2026-title">Tokyo Hub 2026 Wrapped</h2>
+    <form method="dialog"><button aria-label="動画を閉じる" autofocus>×</button></form>
+  </header>
+  <div class="wrapped-player"></div>
+  <a href="https://www.instagram.com/reel/DgeXyqQBrbJ/" target="_blank" rel="noopener noreferrer">Instagramで見る ↗</a>
+  <template>
+    <iframe src="https://www.instagram.com/reel/DgeXyqQBrbJ/embed/" title="Tokyo Hub 2026 Wrapped" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </template>
+</dialog>
+<script>
+  (() => {
+    const prompt = document.getElementById('wrapped-2026-prompt');
+    const watch = prompt.querySelector('a');
+    const dismiss = prompt.querySelector('button');
+    const dialog = document.getElementById('wrapped-2026-dialog');
+    const player = dialog.querySelector('.wrapped-player');
+    const video = dialog.querySelector('template');
+    const dismissalKey = 'tokyoHubWrapped2026Dismissed';
+    let dismissed = false;
+
+    try {
+      dismissed = sessionStorage.getItem(dismissalKey) === '1';
+    } catch {}
+
+    prompt.hidden = dismissed;
+    dismiss.addEventListener('click', () => {
+      prompt.hidden = true;
+      try {
+        sessionStorage.setItem(dismissalKey, '1');
+      } catch {}
+    });
+
+    watch.addEventListener('click', (event) => {
+      if (typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      dialog.showModal();
+      player.replaceChildren(video.content.cloneNode(true));
+    });
+
+    dialog.addEventListener('close', () => {
+      player.replaceChildren();
+      watch.focus();
+    });
+  })();
+</script>
+<!-- END TEMPORARY: Tokyo Hub 2026 Wrapped -->
 </body>
 </html>
